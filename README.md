@@ -3,9 +3,7 @@
 Built on [TiElixir/blender-anything](https://github.com/TiElixir/blender-anything) by Yashvardhan Rai, the skill that does the
 measuring and the rebuilding. This repo puts a desktop app around it.
 
-<!-- demo video: drop blender-anything-suite.mp4 on the empty line below -->
-
-![The Viewer: the sample clip on the left of a slider and its Blender render on the right](screenshots/2-compare.png)
+https://github.com/user-attachments/assets/becd6399-a0c3-4e10-a7ce-3d5a4937fc26
 
 Film a room, a desk or a shop front with your phone. You get it back as a Blender scene at real size, with your phone's camera
 path and the light matched to the footage.
@@ -20,6 +18,8 @@ path and the light matched to the footage.
 
 1. [Download Halfdesk](https://halfdesk.io/download). It's free and open source.
 2. Open the [Blender Anything page](https://halfdesk.io/suites/blender-anything) and click **Add to Halfdesk**.
+
+[![Add to Halfdesk](https://halfdesk.io/add-to-halfdesk.svg)](https://halfdesk.io/add/blender-anything)
 
 No video at hand? **Build the sample scene** makes one from a clip that comes with the suite, and uses no AI.
 
@@ -52,6 +52,8 @@ Videos and scenes stay in the suite's folder on your computer. Your AI provider 
 own account. If you pick Colab, the footage also goes to your own runtime there. Please film places you're allowed to film.
 
 ## Screenshots
+
+![The Viewer: the sample clip on the left of a slider and its Blender render on the right](screenshots/2-compare.png)
 
 | | |
 |---|---|
