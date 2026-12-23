@@ -1,0 +1,213 @@
+# Blender Anything: a phone video of a place becomes a Blender scene at real size. "npx halfdesk docs reference" describes
+# every key. The method is the blender-anything skill by Yashvardhan Rai (github.com/TiElixir/blender-anything, MIT),
+# kept as it is in skills/ and examples/. The dashboard and tools/ are Halfdesk's (Apache-2.0). See THIRD_PARTY.md.
+name: Blender Anything
+description: Film a place with your phone and get it back as a Blender scene, at true scale, with the camera and the light matched.
+version: 0.5.1
+author: Halfdesk
+license: Apache-2.0 AND MIT
+minTier: strong
+
+setup:
+  questions:
+    - { ask: Where should Blender render?, choices: [This device, Google Colab], default: This device, saves: engine }
+
+inputs:
+  video:
+    type: text
+    title: Video or photos
+    description: Path to the phone video (or a folder of overlapping photos) of the place or object.
+    required: true
+  known_size:
+    type: text
+    title: Known size
+    description: Something of known size in the footage, such as "floor tiles are 60 cm" or "the door is 2.04 m". Without one, sizes are only relative.
+  extras:
+    type: longText
+    title: Floor plan, scan or existing .blend
+    description: "Optional paths: a floor plan or robot-vacuum map screenshot, a LiDAR or photogrammetry scan (PLY best; OBJ, LAS, GLB, FBX, USDZ, STL), or a .blend to fix."
+  request:
+    type: longText
+    title: Request
+    description: "What this run should do: a full rebuild, only measurements, fixing a scene's scale or lighting..."
+  out_dir:
+    type: text
+    title: Output folder
+    description: Where the .blend, renders, comparison sheet and evidence table go.
+    default: out
+
+requirements:
+  gpu: helps
+  notes: Python 3.10+. To render on this device, Blender 5 and ffmpeg; the Python packages go in ~/.blender-anything on first use. To render on Google Colab, Google's Colab CLI, signed in to your account (Google supports it on macOS and Linux, not on Windows yet).
+  tools:
+    - python
+  files:
+    - skills/blender-anything/SKILL.md
+    - skills/blender-anything/scripts/frames.py
+    - skills/blender-anything/scripts/solve_scene.py
+    - skills/blender-anything/scripts/measure.py
+    - skills/blender-anything/scripts/fit_look.py
+    - skills/blender-anything/scripts/compare.py
+    - skills/blender-anything/scripts/blender/kit.py
+    - skills/blender-anything/scripts/blender/render_views.py
+    - examples/rebuild_example.py
+    - tools/blender_run.py
+    - tools/colab_run.py
+    - tools/keep.py
+    - tools/make_view.py
+    - tools/quick.py
+    - tools/sample_scene.py
+    - tools/view/scene.py
+    - tools/view/track.py
+    - tools/view/marks.py
+
+actions:
+  check-tools:
+    title: Check tools
+    description: Finds Blender, ffmpeg, Python and the graphics card on this computer.
+    run: tools/blender_run.py
+    args: ['--status']
+    quick: true
+    timeout: 60
+  stop-colab:
+    title: Stop the Colab runtime
+    description: Shuts down the Google Colab runtime this suite started, if one is still on.
+    run: tools/blender_run.py
+    args: ['--stop-colab']
+    quick: true
+    timeout: 120
+  sample-scene:
+    title: Build the sample scene
+    description: Solves the camera of a short sample clip and builds its scene in Blender. No AI, a few minutes.
+    run: tools/sample_scene.py
+    args: ['{{inputs.sample}}']
+    inputs:
+      sample: { type: choice, title: Sample, options: [night-room, courtyard], default: night-room }
+    timeout: 1800
+  make-view:
+    title: Refresh viewer
+    description: Renders the scene along the phone's own path beside the footage, and bakes the 3D view, from the scene's .blend.
+    run: tools/make_view.py
+    args: ['{{inputs.name}}']
+    inputs:
+      name: { type: text, title: Scene, required: true }
+    timeout: 3600
+  scene-back:
+    title: Take back the last change
+    description: Swaps a scene with the copy from before its last change. Doing it again swaps them back.
+    run: tools/keep.py
+    args: ['back', '{{inputs.name}}']
+    inputs:
+      name: { type: text, title: Scene, required: true }
+    quick: true
+    timeout: 120
+
+outputs:
+  - out/**
+  - work/**
+
+collections:
+  scenes:
+    title: Scenes
+    key: name
+    fields:
+      name: { type: text, title: Scene, required: true }
+      video: { type: text, title: Video or photos }
+      known_size: { type: text, title: Known size }
+      blend: { type: text, title: Blend file }
+      status: { type: choice, title: Status, options: [rebuilding, matched, needs fix], default: rebuilding }
+      notes: { type: longText, title: Notes }
+
+workflows:
+  rebuild-scene:
+    title: Rebuild scene
+    description: Rebuilds a place or object in Blender from a video, at true scale with camera path and light matched, and tracks it in the scenes collection.
+    inputs:
+      video: { type: text, title: Video or photos, description: Path to the phone video or a folder of overlapping photos., required: true }
+      known_size: { type: text, title: Known size, description: "Something of known size in the footage, such as floor tiles are 60 cm." }
+      quality: { type: choice, title: Speed or quality, options: [Faster, Higher quality], default: Faster }
+      extras: { type: longText, title: "Floor plan, scan or existing .blend" }
+      request: { type: longText, title: Request }
+      out_dir: { type: text, title: Output folder, default: out }
+    instructions: >-
+      You are the 3D artist for this job. Rebuild the scene from the footage in the inputs, following "Faster" in
+      AGENTS.md step by step, or "Higher quality" when `quality` says so. Use the suite's own commands (tools/quick.py and
+      tools/make_view.py) for the frames, the solve, the rounds and the viewer. For Faster, keep to its limits: three
+      solves, three rounds. End the run, even a failed one, with `python tools/blender_run.py --stop`.
+    tier: strong
+  refine-scene:
+    title: Refine scene
+    description: "Works on a finished scene: closer to the footage by itself, or the change you ask for."
+    inputs:
+      name: { type: text, title: Scene, required: true }
+      mode: { type: choice, title: What to do, options: [Better match, My request], default: Better match }
+      request: { type: longText, title: What to change, description: "For example make the desk darker, add the plant on the shelf, or turn the laptop screen off." }
+      quality: { type: choice, title: Speed or quality, options: [Faster, Higher quality], default: Faster }
+    instructions: >-
+      You are the 3D artist for this job. The scene is in out/<name>/, its script and solve in work/ (see "Refining" in
+      AGENTS.md). Start with `python tools/keep.py keep <name>`. With mode My request, make the change in `request` and nothing else: it wins over the footage, so an
+      object that was never filmed is fine, tagged guessed with "asked for" as its basis. One or two rounds, on the
+      frames where it shows. With mode Better match, compare the renders with the footage, list what a person would
+      notice first, and fix the five most visible things: materials and light, then missing objects, then shapes, in at
+      most three rounds; `request`, if there is one, says where to look. With quality Higher quality, go further, as
+      AGENTS.md says. Keep the solved cameras, the scale and every
+      measured size either way. Then update the scene's row, run `python tools/make_view.py <name>`, and say in one or
+      two sentences what changed. End the run, even a failed one, with `python tools/blender_run.py --stop`.
+    tier: strong
+  fix-scene:
+    title: Fix scene
+    description: Corrects a Blender scene whose scale, camera match or lighting does not agree with its reference video.
+    inputs:
+      video: { type: text, title: Video or photos, description: The reference footage., required: true }
+      blend: { type: text, title: Blend file, description: The .blend to fix., required: true }
+      request: { type: longText, title: What is off, description: "For example scale is too small, camera drifts, light is too warm." }
+    instructions: >-
+      You are the 3D artist for this job. Following the blender-anything skill, diagnose what is off in the .blend from
+      the inputs by comparing it with the reference footage, then correct it yourself, judging each result by eye. Keep
+      the user's own edits (take a snapshot first). Then set the scene's row in the scenes collection to matched, or needs
+      fix with a note on what remains. Run every skill command as `python tools/blender_run.py <command>` (see
+      AGENTS.md), and end the run, even a failed one, with `python tools/blender_run.py --stop`.
+    tier: strong
+  scan-to-scene:
+    title: Align scan
+    description: Brings a LiDAR scan, point cloud or RealityScan or Polycam model into a scene at true scale.
+    inputs:
+      video: { type: text, title: Video or photos, description: The footage of the place., required: true }
+      scan: { type: text, title: Scan file, description: "PLY, OBJ, LAS, GLB, FBX, USDZ or STL.", required: true }
+    instructions: >-
+      You are the 3D artist for this job. Following the blender-anything skill and its scans reference, bring the scan in
+      the inputs into a scene matched to the video yourself, judging the alignment by eye at each step. Add or update the
+      scene's row in the scenes collection. Run every skill command as `python tools/blender_run.py <command>` (see
+      AGENTS.md), and end the run, even a failed one, with `python tools/blender_run.py --stop`.
+    tier: strong
+
+parameters:
+  engine:
+    type: choice
+    title: Where Blender renders
+    description: On this device, or on your own Google Colab when it has no Blender or graphics card.
+    default: This device
+    options: [This device, Google Colab]
+  subject:
+    type: choice
+    title: What you film most
+    description: Sets what the rebuild looks for first, such as walls and floor tiles in rooms.
+    default: Rooms
+    options: [Rooms, Single objects, Streets and facades]
+  units:
+    type: choice
+    title: Units
+    description: The units measurements are reported in.
+    default: Metric
+    options: [Metric, Imperial]
+  render_quality:
+    type: choice
+    title: Render quality
+    description: How much time the comparison renders take.
+    default: Standard
+    options: [Draft, Standard, High]
+  flag_weak_depth:
+    type: toggle
+    title: Flag weak measurements
+    description: Say which measurements rest on weak depth.
+    default: true

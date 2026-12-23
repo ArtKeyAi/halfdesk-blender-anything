@@ -1,0 +1,14 @@
+node_modules/
+.halfdesk-dev/
+*.dsuite
+
+# what running the suite makes: footage, scenes and settings stay on the computer they were made on
+suite/inbox/
+suite/out/
+suite/work/
+suite/data/
+suite/.halfdesk/
+suite/.colab/
+suite/rules.md
+suite/preferences.md
+__pycache__/

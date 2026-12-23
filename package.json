@@ -1,0 +1,14 @@
+{
+  "name": "blender-anything",
+  "private": true,
+  "license": "Apache-2.0 AND MIT",
+  "description": "Blender Anything: an AI Suite for Halfdesk, built on TiElixir/blender-anything. The suite is in suite/.",
+  "scripts": {
+    "validate": "halfdesk validate",
+    "dev": "halfdesk dev",
+    "pack": "halfdesk pack"
+  },
+  "devDependencies": {
+    "halfdesk": "^0.1.1"
+  }
+}

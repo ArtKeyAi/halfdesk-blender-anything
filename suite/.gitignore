@@ -1,0 +1,25 @@
+# footage and anything made from it stays out of the repository
+work/
+*.mp4
+*.mov
+*.mkv
+!examples/*/clip.mp4
+
+*.blend
+*.blend[0-9]*
+*.exr
+*.npy
+*.npz
+
+# scans, and RealityScan projects
+*.ply
+*.obj
+*.las
+*.glb
+*.fbx
+*.usdz
+*.rsproj
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
