@@ -29,16 +29,14 @@ No video at hand? **Build the sample scene** makes one from a clip that comes wi
 - **Somewhere to run Blender**, one of these:
   - your own computer, with [Blender 5](https://www.blender.org/download/) and [ffmpeg](https://ffmpeg.org/download.html). A graphics card
     makes it much faster;
-  - your own Google Colab, through Google's [Colab CLI](https://github.com/googlecolab/google-colab-cli). See the limits below.
+  - your own Google Colab, through Google's [Colab CLI](https://github.com/googlecolab/google-colab-cli), on macOS or Linux.
 - **An AI that can look at pictures:** your own Claude Code, Antigravity, an OpenAI API key or a model on your own computer. A
   rebuild is hard work for a model, so pick a strong one. We've tested with Claude Code only.
 
-### Google Colab on Windows
+### Google Colab
 
-Google's Colab CLI supports macOS and Linux, [not Windows](https://github.com/googlecolab/google-colab-cli#readme). Halfdesk can't
-install it for you there. On one Windows 11 PC that already had it, single steps ran on Colab (one round of building and rendering,
-and the viewer). A whole rebuild started from the app with Colab picked hasn't been tested yet. On Windows, use your own Blender if
-you can.
+Google's Colab CLI supports macOS and Linux, [not Windows](https://github.com/googlecolab/google-colab-cli#readme), and Halfdesk can't
+install it for you there. On Windows, use your own Blender.
 
 Colab runs use your compute units. The suite shuts the runtime down after each job, and Settings has a button to stop one that's
 still on.
