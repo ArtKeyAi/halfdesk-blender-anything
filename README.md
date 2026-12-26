@@ -30,8 +30,8 @@ No video at hand? **Build the sample scene** makes one from a clip that comes wi
   - your own computer, with [Blender 5](https://www.blender.org/download/) and [ffmpeg](https://ffmpeg.org/download.html). A graphics card
     makes it much faster;
   - your own Google Colab, through Google's [Colab CLI](https://github.com/googlecolab/google-colab-cli), on macOS or Linux.
-- **An AI that can look at pictures:** your own Claude Code, Antigravity, an OpenAI API key or a model on your own computer. A
-  rebuild is hard work for a model, so pick a strong one. We've tested with Claude Code only.
+- **An AI that can look at pictures:** your own Claude Code, Codex or Antigravity, signed in with the plan you already have, or a
+  model on your own computer. A rebuild is hard work for a model, so pick a strong one.
 
 ### Google Colab
 
@@ -46,7 +46,6 @@ still on.
 - **Time:** on a laptop with an RTX 3050, a 6-second clip took about 15 minutes on Faster and about 40 on Higher quality.
 - **Scale** comes from the size you name. Without one, the suite looks for something of standard size and says it's a guess.
 - **Works well:** rooms, shops, facades, furniture. **Works badly:** trees, water, crowds, mirrors and glass.
-- **Tested on Windows 11.** macOS and Linux haven't been tried yet.
 
 Videos and scenes stay in the suite's folder on your computer. Your AI provider gets the frames your agent looks at, under your
 own account. If you pick Colab, the footage also goes to your own runtime there. Please film places you're allowed to film.

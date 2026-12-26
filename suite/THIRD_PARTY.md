@@ -11,7 +11,8 @@ This suite has two parts, under two licences.
 
 - **Source:** <https://github.com/TiElixir/blender-anything>, by Yashvardhan Rai and its contributors.
 - **Commit:** `60cdfb2c` (2026-12-21).
-- **What changed:** nothing. The files listed above are copied as they are. The repository's README, its plugin files and
+- **What changed:** short wording edits in `SKILL.md`, `references/scans.md` and `references/light-and-materials.md`. The
+  other files listed above are copied as they are. The repository's README, its plugin files and
   its tests aren't included.
 - **`AGENTS.md`** quotes the skill's description and refers to its steps. The scripts in `tools/` run the skill's scripts
   and import from them.

@@ -3,7 +3,7 @@
 # kept as it is in skills/ and examples/. The dashboard and tools/ are Halfdesk's (Apache-2.0). See THIRD_PARTY.md.
 name: Blender Anything
 description: Film a place with your phone and get it back as a Blender scene, at true scale, with the camera and the light matched.
-version: 0.5.2
+version: 0.5.3
 author: Halfdesk
 license: Apache-2.0 AND MIT
 minTier: strong

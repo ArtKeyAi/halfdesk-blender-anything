@@ -53,7 +53,7 @@ Simulated cloth slides as it lands. `drape()` moves each piece back to the posit
 
 ## Blender notes
 
-- Everything here was tested on Blender 5.3 only. `add_haze()` relies on `scene.compositing_node_group`, which Blender 4 does not have.
+- Use Blender 5. `add_haze()` relies on `scene.compositing_node_group`, which Blender 4 does not have.
 - Cycles with denoising at 96 to 128 samples is enough to compare. Render comparisons at half size and only the final set at full size.
 - Compositor blur is set in pixels, so `render_views.py` rescales the haze for each render size. If you render some other way, call `scale_haze(height)`.
 - Fur shows only a few percent of its strands in the viewport, to keep Blender responsive.

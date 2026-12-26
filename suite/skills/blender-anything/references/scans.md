@@ -141,8 +141,6 @@ The same photographed room, scanned three times with the iPad, gave distances th
 
 Phone video is harder than stills. One 30 second clip of a bathroom with mirrors and glossy tiles: RealityScan placed about a third of the frames (79 of 237). For those, camera positions were 2 cm from the iPad's own tracking, and after fitting the size the mesh was 2 cm from the LiDAR mesh. Runs on the same frames did not give the same count twice.
 
-**Not tested:** iPhone, exports from Polycam, Scaniverse or other apps, outdoor scenes, and `feed` on real footage (only on the made-up room).
-
 ## When it goes wrong
 
 | symptom | usual cause |

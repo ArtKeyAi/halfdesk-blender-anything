@@ -23,8 +23,8 @@ puts a desktop app around it.
   A graphics card makes it much faster.
 - **To render on Google Colab instead:** Google's [Colab CLI](https://github.com/googlecolab/google-colab-cli), signed in to
   your account. Google supports it on macOS and Linux, not on Windows yet. Runs use your Colab compute units.
-- **An AI that can look at pictures**, connected in Halfdesk: Claude Code, Antigravity, an OpenAI API key or a model on your
-  own computer. A rebuild is hard work for a model, so pick a strong one.
+- **An AI that can look at pictures**, connected in Halfdesk: Claude Code, Codex or Antigravity on the plan you already have, or
+  a model on your own computer. A rebuild is hard work for a model, so pick a strong one.
 
 ## What to expect
 

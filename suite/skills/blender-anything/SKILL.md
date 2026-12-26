@@ -11,7 +11,7 @@ The loop: **frames → marks → solve → measure → build → light → compa
 
 ## What you need
 
-- Python 3.10 or newer; `ffmpeg` on PATH; Blender 5 (tested on 5.3; older versions are untested). Check before starting. The Python packages are yours to install: see "Set up Python" below.
+- Python 3.10 or newer; `ffmpeg` on PATH; Blender 5. Check before starting. The Python packages are yours to install: see "Set up Python" below.
 - Optional: a 3D scan of the place (phone LiDAR or photogrammetry), or RealityScan on Windows to make one from the frames.
 - Scripts live in `scripts/` next to this file. `scripts/blender/` runs inside Blender.
 - Build in **background Blender** (`blender -b`). It is faster, and it leaves any Blender the person has open alone. A Blender MCP server is handy for showing the result, not needed for the work.
